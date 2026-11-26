@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEAL HUNT - Online Price Comparison</title>
+  
+  <style>
+    
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background-image:url(https://tse1.mm.bing.net/th/id/OIP.3mcWbuMhG5CPT_g1vPTkewHaC5?pid=Api&P=0&h=180);
+      background-size: cover;
+        }
+    header {
+      background-color: #fd9001;
+      color: rgb(0, 0, 0);
+      padding: 15px 20px;
+      text-align: center;
+    }
+    .search-bar {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .search-bar input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product-card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .product-card:hover {
+      transform: scale(1.02);
+    }
+    .product-card h3 {
+      margin: 10px 0;
+    }
+    .prices {
+      margin-top: 10px;
+    }
+    .vendor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+      font-size: 15px;
+    }
+    .vendor a {
+      text-decoration: none;
+      color: #333;
+      flex-grow: 1;
+    }
+    .vendor a:hover {
+      text-decoration: underline;
+      color: #1e90ff;
+    }
+    .stock {
+      font-weight: bold;
+    }
+    .stock.in { color: green; }
+    .stock.out { color: red; }
+    footer {
+      background-color: #1e90ff;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>DEAL HUNT</h1>
+    <p>Compare prices, check stock & save money!</p>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="Search for a product...">
+  </div>
+
+  <section class="products" id="productContainer">
+    
+    <!-- Product 1 -->
+    <div class="product-card">
+      <h3 class="product-name">Samsung Galaxy M15</h3>
+      <img src="https://th.bing.com/th/id/OIP.0T5VJ10ndu1vA3Dnwb3dAQHaF6?w=216&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Samsung Galaxy" width="100%">
+      <p><strong>MRP:</strong> ₹16,999</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://amzn.in/d/aJVxyXs" target="_blank">Amazon - ₹15,999</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/samsung-galaxy-m15-5g-stone-grey-128-gb/p/itm745fac6f94fd6?pid=MOBGZTFWX6JCX3W4&lid=LSTMOBGZTFWX6JCX3W4YK3XQ4&marketplace=FLIPKART&q=Samsung+Galaxy+M15&store=tyy%2F4io&srno=s_1_2&otracker=search&otracker1=search&fm=Search&iid=2bd86c68-d0c9-4034-8b10-3e530f9c841e.MOBGZTFWX6JCX3W4.SEARCH&ppt=clp&ppn=mobile-phones-store&ssid=e5590hbj7k0000001754923659615&qH=d7d63e3c98369ed6" target="_blank">Flipkart - ₹12,990</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.snapdeal.com/product/samsung-galaxy-m14/123456789" target="_blank">Snapdeal - -</a>
+          <span class="product not available">not available</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <h3 class="product-name">HP Laptop 15s</h3>
+      <img src="data:image/webp;base64,UklGRoAZAABXRUJQVlA4IHQZAABwdQCdASpYAeoAPp1MnUulpCMnpJgL8PATiWVultu7kfnexXA7Ht3XzTG8i55H8MpBmEX5D0l5tvS95gvQU8Zj1VPTx/ffRV6o/0TemL8o6+gdffmD+c7g2H+1Hsy/3ffP8zdQ7E/s2NS/4HoI+wH3fz6Px/M/j3/6Pha/a/+h7An6m9Yj/b8pf7PvxPJAM18W4JSHFdyBXvVi35y/0wkDng210b7dpqux9eONZ6Pv94HtsrhJJwMUoMbURdk+t269qj3JaSY1dD60ilgxJFcessr6EeK1Ix9EyqtS3VulbzhZIkjSATvvIekRXmUDBoLMsTvFQTtZhmmeXfcyH+53Ez2+dSXitSM35wJLw3p/ytRvLwY+xcNZfLsQO1SrsSIWtxdEjSJQ+z4jR3XCJGg+wyPI17jm/c/Wa9vtwv/5bvwRcNAq1Z5VgQPyDqb7lY6Y+KonPyizE3qQboz9q9tgBsLkC7z5FUplF1PKuUT+ugNFlaCcq/9tPQ+knxnHk7/7F38A/CoxxbMfrkDegqCW9HQyCOxgGyWJXrJTIytP4eQUphWhvo9DXPzoYkjQEwGVftZcddNWRg+UrwCbYM48nxU9znIuYq/QWSUTQq5vE7RrjM4wqNLgEjFB7AVDGnPMUnBUVoK0j2pn/Ix6X5XX3OvY5GLk5PkJOAEH/U5DeIKObnq2QOlWrpjbgz5m6vtA3E4o5rjqlpwXs4KXwz6Eb0+sjH/QkrXLZTxThcNEk3FEmNUOY0EAtdxSfXMvYmzXaGDN1I18qxM4XpzKvSGe79dfPS8V/RlPgJSGceTt6YatjZwfpjXaZ2VI2Ejyt6ut1JAobrlipB35DKsRhdlp2fUIU4BWXwGpGceQIEVveYp8QnsmPcW/w8+f7Sh1dVOS+6S2c4G9Sh9wBjykmY2AoyhJD+tzt1iuDat2V9H4/2z7GOn1mT5YMw9o5WaP4ONu3fLr5Lp2Ps80kSp1nEuPU/kkyWx+GiSP8yQEQUXyAOLTCqS0QWpi1pBUpb7O4l1fuoOVggXlcPnFdMGzZQMNqqc/t0vJgc6JhNg9a7k8PDxMee9oPk3QNI611WC/QonsTBEZyksVrPGwLcoamkUAvmf8B/n+kV3CbdWskRnh00G04/qysZyzxNMs7hOZVpu6TOpJSwEjrOtt78NGjOOf1x+svTkjye884g/EJO0YFjkgmEpqQ+D4z2MDUmvi/XznlKDEyMOGlCILqH6TmYkCEWAdSd/YND8ITaNphvpgGcgAiIAA/v4foUZP9iZB3R0zK8YqLe45pIi47BuhOYS8IevBCKFirqTEai4M7ENqfm5/vdyaVTgzaaiUF74m+Z0qB+9ITZKJ6N33HnxuCbfzKZNV12pPy8RAPv8WmHFnGZTssO1aQGXga9jEKkwmahKLF9p2zmlaBrodKmgE7MauAIPDV3NC8L91LV6LJl/oX81WMLbjtnkmNdNzTUrTqVDC2f6o6AyxAzBQh1Sslwqr1w2h8I+KQGqrCRDD4a2KkcMe9IlRHM/uJxM4ysPJK++uKFS4icRLGyWYfJr9v7ZnDwCgCrcpmvvUr3dqp0dUhLR8kZqh1ZmOZJbKtPZEnWa+ZYIvpQhtAQPUITyQd+QMKbp7r9TdOqubpmKZ8IQEvlQf0fgX83gM8WQ94uc8zdqTyC/OimDlvfm2B39FvhvfwLF2kXddKtaJZ6I6y/DYzdcpxj+wc3P3OxSxkfFFOc59tGZAEP/FsQndc7Nb7vrwwlZI5AXNm1my4YfjCjyOVotwbrKK99LNhqfhfJ8XO3LFGT3euz7JUY7VlxN2JzR90Nj0kiD7Bu6Ov308CZjCQWwujCvul+CByxcbiSC8sf8A9ShM54DvREWZb9ke9RMP7wbfaYNoC0H2QtWDCHVgvfCwKBY9yKZHcJ9qh5vj3DlMaojD7DPxw70FYQ5ogwjeHMWAmCxP/iF37UJeuII9swloL9wAUspJ197wplHL8aanIyDOHWStHojKbfV1HbNkB75+P06SIoXGHjvS2Si/4hvf2+veoV59Z96MGpae2vLKQR7Pk/cC5OSQoK2/sniKFObav0XtsZDPiVH1O9n0nb0LmkzlsLRf1oSIVXCzTFpUaK7oB8L9CK/O1sFfVSPpqyQ6yhbuvQV3znnJdUyYlgIpKsVaUMpvMw+xlnnY0gZLrIA7Pn4QARIbVSy3FshJ6sV5b/g1f1Ct+00wd4x6iRpN8avHIq9xpqElK3Rth2XG99IT0T1C3rPr3d3AmWti4Nx/nb2T1PAc1D/vxc7GHOSt7OUGUctpTl7fV4C7orHuB3OHB0v0yCvK5UyfgWPQB8uUeHKxRbnFI4s/jtGTgAhX9HoXyVPGdBbp7aqrDXEedeLKEByNV8vw49WOKPbzE1YKSGdeap0uAAvdBSdLcNKLollLnRl5NA3Ma0d7zHjst/dRjaiTIWLprQn3ARFZoBAKpP5J0NIMP5ZCTr0XAsY8cbwm16fpCElkMIZJ2Kh1uMxiYo/6sD+9epwTo5ropj4pvduRj9cGZz6V8IkQqRZVSQtvHquXoJHLuYwwYjukYC+xCZkNt+v68FdEVwn7w+IXs+fsLgvgute9RO5+t9jpFeHQ0A5YGpC/Y467f/PgV0PNtOMGghSwKKENANMJbWb6rny2XEjJ6zvTpgyCoTItKtvVSYXbG9rc3N7jxE6iGX4/oqUp9n8My6gH5QmEKsRLgJw7YgNmv9LxrC4/5C+sRiwMnZdjzsF2BDleCYk1SLRHFxofhrMT6BpHCOI+HYxY9kw+xBKOQfrdTpxWoZSFWNfszxRluibxP6dJwN32fhJZBfPuHvYnsfC61neIkwNpqbI0idlQEteNdSNZGS1AbGs7iDKhVrzJQ03VjysqzjJvSl5NGeHgYkudrtvAAG+yqYg6tlthpMCIfDvuaWkHGbboHjBkQhoV4i5jfGS45GMO/6FP0DXZcsKU5+i0N0rDXfSPEcEavQ6c1S3AbbRrZBZCaqtzz7AcDxvCsezxlgbzZQPgywwQLDewPeaOqfNTqvdHNW70klDQld756y4yixrPApbhZIjxYtkZqgXGO2G8lgjHsyuqRRHYYSdZHF0Re9K1Qks5g2AGbBYwjKWCO4jcMv+GBfhPQOH/MO60Cjp+YeE1t6RtF2aEhbOAPVO4qzKRFZPj2KAE8BaVjyLJ39LuxAXA7SagfKc7XbiqDdJSsqGaicxdkhf4IkO3ferp73wwmfVyifb46vljg6qwaX9DN6KQhz+NnQGJeZYmM/pBBK2lDeCMX7N5vGlcxWq7cp2ho/3+W/jX5Dxz5E8nDZ/FwhZuVG/Hhli4hEqMsrekz2RT9rZ0Qr/MXn9nVNN2ltkv5pZPxrWFTSwRxnlKujnqzeiP5LABwM2tlJOxK3MTg6bsc47LTkjPGu9VB6yrveBkUIQEmRjeFs5Urc4BDBS+JaBaJrJXj0Dnjx6aN6NM1jQaRrcSkicNqvUbaWD9+ZpyF8PYmbKQnhSiNnoLZICh2qq/3obJ5K6ZlYqErluhaln5wWvKoZXHmljRO9Aq9bE6EYjPUUuyK/a1vws5WiXcvJenX6iG0yv3fExJi9IvlgH/Bxtxax2tjqwuEj/BXBwH54hCSwPgPJuX/wvt6QeqzR379heKLYeDOwRUDt2KF8+hWzZns0ismP0F1LM/Dc4AdLLsBmnzzMemlimcfIJyUFBu17eUC3FfXd0M86QJ0BgqZ4ojzdcKjl/OYCD3gTNe8csye6wLbhzKTKS4A1QFy1j+tc7do46ZMxZaJNtOgx+VuRITYI0PR1Bq0DPZY8iQEUiL8Ar3sGuTW8TYCld6NQuzk38vYPC9lvdooxgAQ6vh1gpkHhuPyw/LNyvsjIoj+nrsJEjKQ9F4LeEPZtEXkGyv8hGO3xGC+tqsMu6AFMlKZmQuvI7+ch4ZuhgysaymCOBth5jO21RXLW5KyWrnNQ3E+9FnahZIi2Fu24Oh/fvM/psDxDrA3nYk0oqkjwAsrOLJ+GkgrFNBgddj/nNaY995hmku2uZinRvJpjBdPiQBPmna4nsjSiV6soSHJtFblJbKTf+aWzH8K13ye5VOjKhzP+VVpiTt0vHymvhRZRvk/Wz14TdEt9ef3WFZD5r6JK6M2OH+9O/rr/sZm+ab9n4si0rChLkT6cf0gO4wckiwbLOx1Oi8PHl8yKt3RWPOb6SCywL0SNIESG122GnxJM67e3EBEuFeypU2SEHhWhrQOj7ifzAzNJZ3H5CXzGZljusdNm+I3vWhQKbYpUfxTBHuXl83DJtck8hGYO97wdidv2reRpXapSlXO7JweveuyuiIcea4nnwvlRlGMbPLCWwdBzUAlahrzhFy2gOfSxgxJphoSX/gnBMu1paG2LmQ6887dc/Hw/Bmiun8wQUxEoX2e7P4Nu6SfcBX7FGP23v0+XK1kplEo/NFGVPMCQPTfhswKFufzlBIZWDEncCPCV7TiwEIOc+gzpRsNMjn+llB4nq9R68qU2wyUvAHlDv/L7bshjnL3wjKPD2pemU/eFcCQz5dnqGcemBedVBE6X6CR6YSveVsXWMybJi6aQ0MD+nhOR9b1Usz5j0Qpm666Uq4cKTWpbcDe35UugS5AsW+4k++aaYAV21qEAjx7/182c9vcjkI7vM677s3TMd43+NXdbC/Pa7K6kZ4G8sUSCZ9KxSOUUOyEx251bjl4qA7hzZx2a/TcSOxYXtfvCCn4WzNnd9hKyOXvQivWGRrHB5mNS+S3svQSsgqxEmddCNqj/4nfEQA2Vy8lf8f9ab+N4ldDR/LsW2f7+m/mVZYFXsTqZW/Ww9xrxeBf8+3SWP5Tf0MvigAOxRlYHevWXdolvADwER5qzUlpjBSRSHvcpNLyarVIbq+XofxVzbiv/fNJdIhPzE9W+xrhtcS7fz+JwfL/7MdxI7FQTH6IRXB84q/UaZq5fW8KAII3Rs1OnTa6zAxd34MZB/G1xGOjAT4DwKjIpiAlBjzhd76RgmG/fEhHqoADS6PsXOpbx9guXJjGrL/ARc+YWQvP98R4TJzeKhO+aaqJ6xzHn7MjWcOItnZ6cJQ1r7fHVlqQ97dliAMhiYArnlBXt/5mTQDzexsguiVYPhGNcr7xD0JkF8450oNTbY1Wckr07UwrhDZYeM2F4+uxXMZMm84TwH/BRNxoROh35qr3KopoFq92IH3MnIG344Xw877gAS+1+RVkIXhqP5R0JkYn9Q3O5PuMVfQ7c4CLtc5/wNSiWcFsUfT+5Egzcm6+TOU2YNVawkHj07F4dlTkYvuNhBNOEHXBSqaqwU5OZZNqIGbW7768D8xAQHLFBsvxsYW4dDDua8b8UoBCuTLPDq2bPex/iTOqS8J2D7l78v38C74mLIcNSjkmiyPZqmdO+fzClaZto4sujjdBwcWRx8cWpimUsLyYVwF1+lrWSvUgvk19TiEOCEwpGMq43nw2uTsz8DjVhvHbTqJZF9fqDO0ghL9H/+OEv/hRHa89AGQcgEnOqXDuGljvr5w5jhDThtdTWuy7Eru5Hgfy1Y3UzWGs2zf7vUJj4NIdhAMIMneq71lE+ptkHMV7CBCS4ld6NKhHTJt7q6rLfw0Dhm++qQwQWjeRJUb/o/MeOwAI9D1+8M9AxnnDvJyuqd21ERKaw6xK40+1kFR0QkcEkAwimbySYhr0tYCmTWVDIlrVAtSMH7wuzlEtCCkLx7/7RQ7Ls4H9cfQ1xRZs5dlJk33p3nUswYX84OohjyLHUb5ouSY6mUCDFm25vYuvEBy4uXf8FqKynbURAxFXNJEx5S6EbhGZtqWcwSbqkhhy2UAXU3Hy2kfBNuDLgqbqyr3mfZ0wpoVZZ1hX3OB2AtgNNT9vBNQICF06rnt9nc09stFXKL2vHIa3FCiJtkwQM200Xwu9srWZnxHkwKvlc6CwQUSPkraZYqzsbG7HQGSRqxpieerZQ7OfS3usLrB2lzfpWk2fynjDB9Cm3BVvYMOtq8qHs1jk4m0c4EoLWmehtqwm6RKbEOyVdpT/hFMbddG+i85b4E7pYXBsan9IdNzn3vC9osmXnB88V4wxjCuCTEDUq0qtTYJgygfBMNX2zzkqJOYHsrd1qOB2WT/k8etQmtL3FdkZNp0gI88EVOoAb3wF6da+UmXP/Y/uk3okwgG4aTQio++kt5xD06AqEEQct7s34R+EyRdy5pgXTiRJyVN1NuRMP4m8wk8ihPxU1YkNvrK/lKQGXQ8303/aCpXBcr1TWAHEFqIhCAvn9mzj4XgbbM2BQSHYkYXeWWJfWtnIblAILNrO8uhyH4DZal5EkbRLWgcmcbZQzFtLOdsRJ7RjjEt/zmwxaAl+3K0NtRRi95cXmYucM9vQ4mo9BbOSPDoNCuOIILvwKF4arf+CdUD5DInem+hX+2Y4aQKFaeU1C/X/vE8lPi+JezB159LhXFxvoxK70hu4j4P3rjQM5RnhT02fa0eVHpbhsI0WXWem0EyQCPPqhVnDl3Jz422TjOKDqLGUQ77AFZ7TlZBvayPwKiYSQAyleryge4DFvHlAuMJHkrXUfn9t5EfGGfB/l9D/qaL+harvc942J172hdcSHL+wixZHL0XByeWwn+Tsb9q+YxH6WIBz9TAdwEH8q9Fjn3/LEJw4SXc+Mps/DnW+ilQUgS0D9/xWRqy96t8LQI/bc5FYuCacneghBC1wcyy+ET3giZxu6RdRPRResPQwZIkB28MIKUqsnzfBkoQYefeNOzePocFYOaA9TRTavytBkinahcU247xaBy8+P3U/bB48OfLEmfddpm8Fl6MLtOT/SiUrAYYQGJ/Z7rXhPfiltdq4Ei7FiXLpvmNGvqGQViVo8681d8aSC0AVi3+sUvxc0Mst4EP+vG9G4PqdghwdPh3L6V0SfZ5hr/UIVEXSvDqdMtl/k5mhyujgGCQnDpwCEQEtMa9nGZMdYCyP7bmQik1VvD7rRXDUKCk9w6eokC5kCIPU4fyM4RJZwYumq0Tjcm9Z2+QnNiHkBsg9dJ46AgAYjNUHY7gl9SVOYq9KMRBdlek5wqvWV3F7s3RvxPmJGpl4ZDvP/NKmpY/AWmUs0mc848guICTvliB2T7MFzSZmXzr5bN2+lwQyPIXSCmym4KLkhF4A64dtOwZTEBn7FjqksvDShrmt7z6YrCCM6xer/H9DgjXOYdWoyiyHdr5+e3Vi9u9bQGWNOrOQP5pvsW/q1olgZerD5/qbq+Ijk+BAIAyznlB2UluOuJtkWMvPlVSXPxqOnz7pQ1IW2sZVHgbxYjrN/81q/QTOrwwh/E+0ny3LbKMv3ld0hI41BfciTCLW6BPpBworhScyOgR/jJH3X905wV/NIRMdafWQNi17dNs/1Z7ipgaNVHHXy6iBIHRsht0+EJNmozslNY7tLskM69FSZRubckQtim/yVm6oI3kqIkhfU2bNhda3ARsGzEXzLys88s9l9SUh5GqOMeFHOCBXu4UGR0T169OO1LPIyZI3u2Uf1QhR3u/7b5iFjd5OYHp35iWsApMRKRGlAwQuYjkCkrGwADEkstJSAUb8yDyg1sIl58jO8nP8HUeFacX8Fl0U72An8c2fjAPlga/PQy6uu03iXDSWpwtylRR0JfR1sQswDLeA4t4TB+ooK/r8sSUhXNScRA3K6s5VJpHkg/6j8pNgIrvG924k3omW3CC51zLWmWdxkxh5IAG7LZcpQ10pOPU9VLmzYKvTSYOzZqYECfJQgS2wXA0jE1tDAfbilczFYUFYXUmJ7FpfVtRRw9N3wH3l+NHZcE4QQvg9CN7JuRx7uUVCxJ7TT7gd/pJVVd+jsUPTC6tU1v3nx9D/qby4ZnfwtKvRIMkXNuRc9BNKb+z6kjgnkVq+ueXqxVvaqKF11+jgH6NKL1/whw1ELYzu2vSzWTRNa8veD5NNWhbFtjugOG4r6LaxszdaoxQEBq4Yp3U71YrZoL4/pRqt8F/W+jiAFotcaIRVbWuxrFd5yXGVb7N+kOLbeUsaLN3m0iZO7jUAwRtLidWrVpsFXVC8wqUodGngiEuUFI2lopPG9BPGCxogud2y7kQ037bE/cIjTJ60//fo34Nbhh3O/NfWHCZZyEkUaU06WhE2CB4E5wF7bzhgSBO1tLRJGj5poF2EKLEpqDmdZ8vIruVnwX09XsAz11wcYtxBs90CQngGb7LhzPQjrFVssDpPW3SYqe93f5WLamYKW4a8WugyrCeK1IGa9Og4QTYfqKFO3Kgqa31yDBkDPybh8D60qU8vxxRhUIeX+icSrhW8WPBMy+TEMEHXFP4IEnlHi4KkuxD3MIisgGyWw6hIF1k5aoshHexxL7gR7Ao5H6U6HyRlgA+0LekghYCyrTMmgtrmpPImxUgI8/2JZYs2Oe5QttWYyQ93szoJ69CsqxkJQ7GPO+YXv0Pkga6OKdIAER3hL83NTyk30SDLJz5P9B/N20R+v5C3InQkYOPPx7RGUciQ2bD9dS4c2n+z3j509PDN2QexAYwK4npwg96Q79n3XfQZT4hpESdvPAYoLS57d0HQHrGwquQ8aJKjnKSiK5NTeOl7ShL/Y0htOwYoOllzO4V+qo5Eep55RPCetIvSt+N1MVWGaWmIGeZ6gOAKDhFAfMCyb7wIiSLCJ2bw37IVC6Im4Fpxhk/VQ1ustxkkv1yV4Y57JItRAdyL1wFYJwjCnwWifEAAAA=" alt="HP Laptop" width="100%">
+      <p><strong>MRP:</strong> ₹44,999</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://amzn.in/d/9Y2RBum" target="_blank">Amazon - ₹48,160</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/hp-15s-amd-ryzen-3-quad-core-5300u-8-gb-512-gb-ssd-windows-10-home-15s-eq2042au-thin-light-laptop/p/itmafa17a199da31?pid=COMG56SQHHEUNGJP&lid=LSTCOMG56SQHHEUNGJPLIJDT8&marketplace=FLIPKART&q=hp+laptop+15s&store=6bo%2Fb5g&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=677a3278-25b9-44e3-9bd2-164ab4b2a062.COMG56SQHHEUNGJP.SEARCH&ppt=sp&ppn=sp&ssid=inhqavzu4g0000001754924121336&qH=8404cdf17ddc3265" target="_blank">Flipkart - ₹32500</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.croma.com/hp-15s-fq5329tu-intel-core-i5-12th-gen-laptop-8gb-512gb-ssd-windows-11-home-15-6-inch-full-hd-display-ms-office-2021-natural-silver-1-69-kg-/p/308480" target="_blank">Croma - ₹50,499</a>
+          <span class="stock in">In Stock</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <h3 class="product-name">boAt Airdopes 141</h3>
+      <img src="https://th.bing.com/th/id/OIP.2nA7O9epnQOupHODnJq8lwHaEl?w=289&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="boAt Airdopes" width="100%">
+      <p><strong>MRP:</strong> ₹2,999</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://amzn.in/d/jbW12U5" target="_blank">Amazon - ₹999</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/boat-airdopes-141/p/itm9a5dc58ac57e8" target="_blank">Flipkart - ₹-</a>
+          <span class="product not available">not available</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.reliancedigital.in/boat-airdopes-141/p/491997732" target="_blank">Reliance - ₹1,249</a>
+          <span class="stock out ">out of Stock</span>
+        </div>
+      </div>
+    </div>
+    <!--product 4-->
+    <div class="product-card">
+      <h3 class="product-name">realme narzo 70 turbo 5G</h3>
+      <img src="https://www.91-cdn.com/hub/wp-content/uploads/2024/09/realme-narzo-70-turbo-launch-date.jpg" alt="realme realme-narzo-70-turbo 5g" width="100%">
+      <p><strong>MRP:</strong> ₹21,999</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://www.amazon.in/dp/B09K4ZHN5C" target="_blank">Amazon - ₹19,299</a>
+          <span class="stock out">out of Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/realme-70-turbo-5g-turbo-yellow-128-gb/p/itm7ebb13c5b0bcb?pid=MOBH4RZFZUKSVCKZ&lid=LSTMOBH4RZFZUKSVCKZUFFXKW&marketplace=FLIPKART&q=realme+narzo+70+turbo&store=tyy%2F4io&srno=s_1_4&otracker=AS_QueryStore_OrganicAutoSuggest_1_13_na_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_13_na_na_na&fm=Search&iid=801ee60f-d605-4d95-bcd6-8d13327fdde6.MOBH4RZFZUKSVCKZ.SEARCH&ppt=sp&ppn=sp&ssid=8z68vnjhog0000001754925834739&qH=23a8372ff27b7695" target="_blank">Flipkart - ₹15,832</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.reliancedigital.in/product/realme-narzo-70-turbo-5g-128-gb-6-gb-ram-turbo-green-mobile-phone-m6uoqt-8881056?search_term=realme%20nar&internal_source=search_prompt" target="_blank">Reliance - ₹15,249</a>
+          <span class="stock in">In Stock</span>
+        </div>
+      </div>
+    </div>
+    <!--product 5-->
+    <div class="product-card">
+      <h3 class="product-name">samsung galaxy a15 5g</h3>
+      <img src="https://media.croma.com/image/upload/v1702624129/Croma%20Assets/Communication/Mobiles/Images/303267_zdrizs.png" alt="samsung a15 5g" width="100%">
+      <p><strong>MRP:</strong> ₹19,999</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://www.amazon.in/dp/B09K4ZHN5C" target="_blank">Amazon - ₹19,299</a>
+          <span class=" stock out">out of Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/samsung-galaxy-a15-5g-light-blue-128-gb/p/itm79e4e714448cb?pid=MOBGWD85AZH3BRSS&lid=LSTMOBGWD85AZH3BRSSHHO8AX&marketplace=FLIPKART&sattr[]=color&sattr[]=ram&st=ram" target="_blank">Flipkart - ₹14,399</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.reliancedigital.in/product/samsung-galaxy-a15-5g-128-gb-6-gb-ram-bluesmartphone-lqzb9d-7535578?search_term=samsung%20a15&internal_source=search_prompt" target="_blank">Reliance - ₹17,999</a>
+          <span class="stock in">In Stock</span>
+        </div>
+      </div>
+    </div>
+    <!--product 6-->
+    <div class="product-card">
+      <h3 class="product-name">iPhone 16</h3>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.kiGkC1mRT0mXLso5irnYhQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="iPhone" width="100%">
+      <p><strong>MRP:</strong> ₹80,000</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://amzn.in/d/dZz4C8d " target="_blank">Amazon - ₹72,300</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/apple-iphone-16-black-128-gb/p/itmb07d67f995271?pid=MOBH4DQFG8NKFRDY&lid=LSTMOBH4DQFG8NKFRDYNBDOZI&marketplace=FLIPKART&q=IPHONE+16&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=faa5dd9d-15f5-479a-903d-c0514abaf111.MOBH4DQFG8NKFRDY.SEARCH&ppt=sp&ppn=sp&ssid=p5fuy8j98w0000001754929971901&qH=8b215d4b6eb683d7" target="_blank">Flipkart - ₹74,900</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.reliancedigital.in/product/apple-iphone-16-256-gb-white-m0xrrq-8590270?search_term=iPhone%2016&internal_source=search_prompt" target="_blank">Reliance - ₹80,599</a>
+          <span class="stock in">In Stock</span>
+        </div>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <h3 class="product-name">iPhone 17</h3>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.kiGkC1mRT0mXLso5irnYhQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="iPhone" width="100%">
+      <p><strong>MRP:</strong> ₹80,000</p>
+      <div class="prices">
+        <div class="vendor">
+          <a href="https://amzn.in/d/dZz4C8d " target="_blank">Amazon - ₹72,300</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.flipkart.com/apple-iphone-16-black-128-gb/p/itmb07d67f995271?pid=MOBH4DQFG8NKFRDY&lid=LSTMOBH4DQFG8NKFRDYNBDOZI&marketplace=FLIPKART&q=IPHONE+16&store=tyy%2F4io&spotlightTagId=default_BestsellerId_tyy%2F4io&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=faa5dd9d-15f5-479a-903d-c0514abaf111.MOBH4DQFG8NKFRDY.SEARCH&ppt=sp&ppn=sp&ssid=p5fuy8j98w0000001754929971901&qH=8b215d4b6eb683d7" target="_blank">Flipkart - ₹74,900</a>
+          <span class="stock in">In Stock</span>
+        </div>
+        <div class="vendor">
+          <a href="https://www.reliancedigital.in/product/apple-iphone-16-256-gb-white-m0xrrq-8590270?search_term=iPhone%2016&internal_source=search_prompt" target="_blank">Reliance - ₹80,599</a>
+          <span class="stock in">In Stock</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 PriceCompare. All rights reserved.
+  </footer>
+
+  <script>
+    function searchProducts() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const productCards = document.querySelectorAll(".product-card");
+
+      productCards.forEach(card => {
+        const name = card.querySelector(".product-name").textContent.toLowerCase();
+        card.style.display = name.includes(input) ? "block" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
